@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Juanita Francis, PhD | Biotechnologist</title>
+  <meta name="description" content="Juanita Francis, PhD, biotechnologist in Malmö, Sweden. Protein production, purification, characterisation and enzymes.">
+
+  <!-- Fonts from Google Fonts: Kalam for handwriting, Courier Prime for typewriter text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400&family=Courier+Prime:ital@0;1&family=Roboto+Mono:wght@500&family=Playfair+Display:wght@700;900&family=Libre+Baskerville:ital@0;1&family=Delius&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- rough-ink filter for the date stamps + organic torn paper edge -->
+  <svg width="1" height="1" style="position:fixed; opacity:0; pointer-events:none" aria-hidden="true">
+    <filter id="stamp-ink">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.2" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="8" result="n2"/>
+      <feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 1.7" result="holes"/>
+      <feComposite in="d" in2="holes" operator="in"/>
+    </filter>
+
+    <!-- hand-drawn wobble: slow turbulence so lines waver like a pen, not a shaky jitter -->
+    <filter id="pen-1" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.026" numOctaves="2" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.7" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="pen-2" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="29" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="pen-3" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.021" numOctaves="2" seed="47" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <filter id="organic-paper-tear" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="5" seed="2" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="11" xChannelSelector="R" yChannelSelector="G" result="torn"/>
+      <feDropShadow in="torn" dx="0" dy="4" stdDeviation="5" flood-color="#3c2814" flood-opacity="0.16"/>
+    </filter>
+  </svg>
+
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="top">
+    <a class="logo" href="#top"><img src="images/name.png" alt="Juanita Francis" onerror="this.replaceWith('Juanita Francis')"><span class="logo-phd">, PhD</span></a>
+    <nav>
+      <a href="#about">About me</a>
+      <a href="#experience">Experiences</a>
+      <a href="#research">What I bring</a>
+      <a href="#publications">Publications</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <span class="header-links"><a class="header-link" href="https://www.linkedin.com/in/juanita-francis" target="_blank" rel="noopener">LinkedIn &rarr;</a></span>
+  </header>
+
+
+  <main>
+
+    <!-- ============ THE BENCH: drawn in SVG, animated by bench.js ============ -->
+    <section class="bench-band" id="bench" aria-label="My lab bench">
+      <p class="typed bench-role">Biotechnologist in Malmö, working with proteins and enzymes. Have a click around my bench.</p>
+
+      <!-- portrait (phones only) and the Currently note side by side -->
+      <div class="portrait-row">
+        <!-- Bigger portrait that only shows on phones (the one on the wall is too small there) -->
+        <figure class="phone-portrait" id="portrait-phone" tabindex="0" role="button" aria-label="Switch between my two photos">
+          <img src="images/me.jpg" alt="Juanita Francis">
+          <img class="alt-photo" src="images/me-lab.jpg" alt="">
+        </figure>
+
+        <!-- "Currently" note pinned next to my portrait, so it's one of the first things people see -->
+        <div class="piece bulletin bulletin-phone">
+          <span class="pin" aria-hidden="true"></span>
+          <p class="hand-title">Currently:</p>
+          <ul class="checklist">
+            <li class="done">Research engineer at <a href="https://www.lp3.lu.se/" target="_blank" rel="noopener">LP3</a> (temporary)</li>
+            <li class="next-up">Open to new opportunities</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bench">
+        <!-- Currently note pinned on the wall, level with the portrait (laptops and tablets) -->
+        <div class="piece bulletin bulletin-wall">
+          <span class="pin" aria-hidden="true"></span>
+          <p class="hand-title">Currently:</p>
+          <ul class="checklist">
+            <li class="done">Research engineer at <a href="https://www.lp3.lu.se/" target="_blank" rel="noopener">LP3</a> (temporary)</li>
+            <li class="next-up">Open to new opportunities</li>
+          </ul>
+        </div>
+        <svg viewBox="0 -305 1200 770" role="img" aria-label="A portrait of Juanita hanging on the wall above a painted lab bench with an ÄKTA pure, a hydrangea, a laptop running code with a scattering plot, a record player with floating music notes, a framed hiking photo and weights underneath">
+          <defs>
+            <!-- Painted look: wobbly edges plus a little paper grain -->
+            <filter id="paint" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="warp"/>
+              <feDisplacementMap in="SourceGraphic" in2="warp" scale="4" xChannelSelector="R" yChannelSelector="G" result="wobbly"/>
+              <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="2" result="grain"/>
+              <feColorMatrix in="grain" type="saturate" values="0" result="g1"/>
+              <feComponentTransfer in="g1" result="g2">
+                <feFuncR type="linear" slope="0.3" intercept="0.78"/>
+                <feFuncG type="linear" slope="0.3" intercept="0.78"/>
+                <feFuncB type="linear" slope="0.3" intercept="0.78"/>
+                <feFuncA type="linear" slope="0" intercept="1"/>
+              </feComponentTransfer>
+              <feBlend in="wobbly" in2="g2" mode="multiply" result="b"/>
+              <feComposite in="b" in2="wobbly" operator="in"/>
+            </filter>
+
+            <!-- Music notes -->
+            <symbol id="note1" viewBox="0 0 20 30" overflow="visible">
+              <ellipse cx="6" cy="24" rx="6" ry="4.5" transform="rotate(-20 6 24)"/>
+              <path d="M11 23 V3 Q15 8 19 9 Q16 12 11 9" />
+            </symbol>
+            <symbol id="note2" viewBox="0 0 30 30" overflow="visible">
+              <ellipse cx="6" cy="25" rx="5.5" ry="4" transform="rotate(-20 6 25)"/>
+              <ellipse cx="23" cy="22" rx="5.5" ry="4" transform="rotate(-20 23 22)"/>
+              <path d="M10.5 24 V5 L27.5 2 V21 L26 21 V5.5 L12 8 V24 Z"/>
+            </symbol>
+
+            <clipPath id="photo-hole"><rect x="1057" y="190" width="71" height="94"/></clipPath>
+          </defs>
+
+          <!-- ===== Your portrait on the wall: put your photo in images/me.jpg ===== -->
+          <g id="portrait" transform="translate(0 -55) translate(170 -247) scale(1.2) translate(-170 247)" class="clickable" tabindex="0" role="button" aria-label="Switch between my two photos">
+            <path d="M170 -246 L92 -228 M170 -246 L248 -228" stroke="#8a7a68" stroke-width="1.5" fill="none"/>
+            <circle cx="170" cy="-247" r="3.5" fill="#6d6257"/>
+            <clipPath id="me-hole"><rect x="86" y="-214" width="168" height="218"/></clipPath>
+            <g clip-path="url(#me-hole)">
+              <rect x="86" y="-214" width="168" height="218" fill="#dfe6d6"/>
+              <circle cx="170" cy="-122" r="36" fill="#c9d3bd"/>
+              <path d="M100 4 C104 -54 236 -54 240 4 Z" fill="#c9d3bd"/>
+              <text x="170" y="-10" font-family="Courier Prime, monospace" font-size="8.5" fill="#7a8070" text-anchor="middle">images/me.jpg</text>
+              <image href="images/me.jpg" x="86" y="-214" width="168" height="218" preserveAspectRatio="xMidYMid slice" class="photo-img" onerror="this.remove()"/>
+              <!-- second photo: shows when you hover (or tap on a phone). It lives in images/me-lab.jpg -->
+              <image href="images/me-lab.jpg" x="86" y="-214" width="168" height="218" preserveAspectRatio="xMidYMid slice" class="photo-img alt-photo" onerror="this.remove()"/>
+            </g>
+            <g filter="url(#paint)">
+              <path fill-rule="evenodd" fill="#8cc063" d="M70 -230 H270 V20 H70 Z M86 -214 V4 H254 V-214 Z"/>
+              <path d="M74 -226 H266" stroke="#b9dc98" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+            </g>
+          </g>
+
+          <!-- soft shadows on the floor -->
+          <g fill="#6b5a45" opacity="0.10">
+            <ellipse cx="600" cy="458" rx="560" ry="7"/>
+          </g>
+
+          <!-- ===== Bench ===== -->
+          <g filter="url(#paint)">
+            <rect x="72" y="326" width="22" height="132" rx="4" fill="#a97c55"/>
+            <rect x="1106" y="326" width="22" height="132" rx="4" fill="#a97c55"/>
+            <rect x="50" y="316" width="1100" height="14" rx="3" fill="#a97c55"/>
+            <rect x="22" y="300" width="1156" height="19" rx="7" fill="#c69b6d"/>
+            <path d="M44 307 H690 M720 307 H800" stroke="#e3c299" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+          </g>
+
+          <!-- ===== Weights under the bench ===== -->
+          <!-- each weight wiggles when you hover over it -->
+          <g filter="url(#paint)">
+            <g class="weight">
+              <rect x="480" y="439" width="70" height="7" rx="3" fill="#9aa0a6"/>
+              <rect x="468" y="425" width="15" height="34" rx="4" fill="#5d6b76"/>
+              <rect x="547" y="425" width="15" height="34" rx="4" fill="#5d6b76"/>
+            </g>
+            <g class="weight">
+              <rect x="585" y="443" width="62" height="6" rx="3" fill="#9aa0a6"/>
+              <rect x="575" y="433" width="13" height="26" rx="4" fill="#7c8c97"/>
+              <rect x="644" y="433" width="13" height="26" rx="4" fill="#7c8c97"/>
+            </g>
+            <g class="weight">
+              <path d="M707 424 C707 404 737 404 737 424" fill="none" stroke="#7aa955" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="722" cy="440" r="19" fill="#8cc063"/>
+              <path d="M712 432 Q716 427 722 428" stroke="#b9dc98" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </g>
+          </g>
+
+          <!-- ===== ÄKTA pure (click: run the chromatogram) ===== -->
+          <g filter="url(#paint)" id="akta" class="clickable" tabindex="0" role="button" aria-label="Run the chromatogram on the ÄKTA">
+            <!-- buffer bottles with blue caps -->
+            <g stroke="#c6d0d4" stroke-width="2">
+              <path d="M92 132 V104 Q92 98 98 96 H114 Q120 98 120 104 V132 Z" fill="#eef3f4"/>
+              <path d="M140 132 V100 Q140 94 146 92 H164 Q170 94 170 100 V132 Z" fill="#eef3f4"/>
+              <path d="M190 132 V104 Q190 98 196 96 H212 Q218 98 218 104 V132 Z" fill="#eef3f4"/>
+            </g>
+            <rect x="94" y="116" width="24" height="14" rx="3" fill="#dfe9ec"/>
+            <rect x="142" y="112" width="26" height="18" rx="3" fill="#e8eccf"/>
+            <rect x="192" y="118" width="24" height="12" rx="3" fill="#dfe9ec"/>
+            <g fill="#2f5bb7"><rect x="98" y="86" width="16" height="11" rx="3"/><rect x="147" y="82" width="16" height="11" rx="3"/><rect x="196" y="86" width="16" height="11" rx="3"/></g>
+
+            <!-- white front -->
+            <rect x="70" y="134" width="186" height="160" rx="6" fill="#f4f3f0" stroke="#d3d0c9" stroke-width="2"/>
+            <g fill="none" stroke="#dcd9d2" stroke-width="1.5">
+              <rect x="80" y="152" width="80" height="44" rx="4"/>
+              <rect x="168" y="152" width="80" height="44" rx="4"/>
+              <rect x="80" y="202" width="168" height="34" rx="4"/>
+              <rect x="80" y="242" width="168" height="40" rx="4"/>
+            </g>
+            <!-- burgundy frame down the side and along the bottom -->
+            <rect x="250" y="122" width="26" height="178" rx="6" fill="#9b1f2e"/>
+            <rect x="68" y="286" width="208" height="14" rx="4" fill="#9b1f2e"/>
+            <rect x="256" y="168" width="14" height="40" rx="3" fill="#2b2b2e"/>
+            <path d="M260 180 L266 184 L260 188 Z" fill="#8cc063"/>
+            <rect x="260" y="196" width="6" height="6" rx="1" fill="#cfcfcf"/>
+            <text x="78" y="297" font-family="Courier Prime, monospace" font-size="8" fill="#f6e9ea">ÄKTA pure</text>
+
+            <!-- the chromatogram screen -->
+            <rect x="86" y="158" width="68" height="32" rx="3" fill="#2d3a44"/>
+            <path id="uv" pathLength="1" d="M90 185 L100 185 C104 185 105 179 107 179 C109 179 110 185 113 185 L116 185 C119 185 120 165 123 165 C126 165 127 185 131 185 L150 185" fill="none" stroke="#8cc063" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- black valves -->
+            <g fill="#262628">
+              <circle cx="190" cy="174" r="11"/><circle cx="226" cy="174" r="11"/>
+              <circle cx="176" cy="219" r="10"/><circle cx="212" cy="219" r="10"/>
+            </g>
+            <g fill="#8a8a8e">
+              <circle cx="190" cy="168" r="1.8"/><circle cx="195" cy="177" r="1.8"/><circle cx="185" cy="177" r="1.8"/>
+              <circle cx="226" cy="168" r="1.8"/><circle cx="231" cy="177" r="1.8"/><circle cx="221" cy="177" r="1.8"/>
+              <circle cx="176" cy="214" r="1.6"/><circle cx="212" cy="214" r="1.6"/>
+            </g>
+
+            <!-- column with orange ends -->
+            <rect x="118" y="200" width="12" height="50" rx="4" fill="#e3f0f6" stroke="#a9c4d0" stroke-width="1.5"/>
+            <rect x="120" y="214" width="8" height="32" rx="3" fill="#efe1b4"/>
+            <rect x="116" y="196" width="16" height="6" rx="2" fill="#e0703f"/>
+            <rect x="116" y="248" width="16" height="6" rx="2" fill="#e0703f"/>
+
+            <!-- pumps along the bottom -->
+            <g>
+              <rect x="150" y="250" width="18" height="22" rx="3" fill="#c9c6c0"/>
+              <rect x="176" y="250" width="18" height="22" rx="3" fill="#c9c6c0"/>
+              <rect x="208" y="250" width="18" height="22" rx="3" fill="#c9c6c0"/>
+              <circle cx="159" cy="270" r="6" fill="#262628"/><circle cx="185" cy="270" r="6" fill="#262628"/><circle cx="217" cy="270" r="6" fill="#262628"/>
+            </g>
+
+            <!-- tubing -->
+            <path d="M106 86 C104 60 170 62 190 163" fill="none" stroke="#c9d6dc" stroke-width="2" stroke-linecap="round"/>
+            <path d="M155 82 C150 58 240 70 226 163" fill="none" stroke="#c9d6dc" stroke-width="2" stroke-linecap="round"/>
+            <path d="M190 185 C180 200 140 190 124 198" fill="none" stroke="#e08a55" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M124 254 C126 270 150 230 176 229" fill="none" stroke="#7fb58a" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M212 229 C230 236 190 250 185 258" fill="none" stroke="#7fb58a" stroke-width="1.8" stroke-linecap="round"/>
+          </g>
+
+          <!-- ===== Hydrangea (click: water it) ===== -->
+          <g filter="url(#paint)" id="hydrangea" class="clickable" tabindex="0" role="button" aria-label="Water the hydrangea">
+            <path d="M330 262 C304 256 290 238 292 222 C314 226 328 242 330 262 Z" fill="#6c9a4a"/>
+            <path d="M330 262 C356 256 372 238 370 220 C348 226 332 242 330 262 Z" fill="#7aa955"/>
+            <path d="M330 262 C318 250 316 236 322 226 C332 236 334 250 330 262 Z" fill="#8cc063"/>
+            <g>
+              <ellipse cx="330" cy="212" rx="28" ry="23.8" fill="#bdb6e4"/>
+              <circle cx="327.1" cy="215.0" r="6.6" fill="#e4b5cf"/>
+              <circle cx="327.1" cy="215.0" r="1.3" fill="#f4eef8"/>
+              <circle cx="327.1" cy="230.1" r="5.2" fill="#9fb3e3"/>
+              <circle cx="327.1" cy="230.1" r="1.3" fill="#f4eef8"/>
+              <circle cx="328.5" cy="217.8" r="5.2" fill="#e4b5cf"/>
+              <circle cx="328.5" cy="217.8" r="1.3" fill="#f4eef8"/>
+              <circle cx="318.2" cy="191.1" r="6.4" fill="#d7b8e6"/>
+              <circle cx="318.2" cy="191.1" r="1.3" fill="#f4eef8"/>
+              <circle cx="338.1" cy="216.9" r="5.6" fill="#e4b5cf"/>
+              <circle cx="338.1" cy="216.9" r="1.3" fill="#f4eef8"/>
+              <circle cx="339.2" cy="217.9" r="5.1" fill="#a9b8e8"/>
+              <circle cx="339.2" cy="217.9" r="1.3" fill="#f4eef8"/>
+              <circle cx="336.0" cy="226.2" r="5.5" fill="#9fb3e3"/>
+              <circle cx="336.0" cy="226.2" r="1.3" fill="#f4eef8"/>
+              <circle cx="350.5" cy="213.0" r="6.1" fill="#e4b5cf"/>
+              <circle cx="350.5" cy="213.0" r="1.3" fill="#f4eef8"/>
+              <circle cx="339.3" cy="207.2" r="5.9" fill="#a9b8e8"/>
+              <circle cx="339.3" cy="207.2" r="1.3" fill="#f4eef8"/>
+              <circle cx="342.5" cy="202.6" r="5.3" fill="#c9a6da"/>
+              <circle cx="342.5" cy="202.6" r="1.3" fill="#f4eef8"/>
+              <circle cx="301.8" cy="215.2" r="5.0" fill="#a9b8e8"/>
+              <circle cx="301.8" cy="215.2" r="1.3" fill="#f4eef8"/>
+              <circle cx="350.8" cy="206.2" r="6.7" fill="#d7b8e6"/>
+              <circle cx="350.8" cy="206.2" r="1.3" fill="#f4eef8"/>
+              <circle cx="354.6" cy="210.5" r="6.8" fill="#e4b5cf"/>
+              <circle cx="354.6" cy="210.5" r="1.3" fill="#f4eef8"/>
+              <circle cx="325.2" cy="215.4" r="5.2" fill="#d7b8e6"/>
+              <circle cx="325.2" cy="215.4" r="1.3" fill="#f4eef8"/>
+              <circle cx="316.2" cy="190.9" r="5.5" fill="#e4b5cf"/>
+              <circle cx="316.2" cy="190.9" r="1.3" fill="#f4eef8"/>
+              <circle cx="345.5" cy="192.5" r="5.3" fill="#a9b8e8"/>
+              <circle cx="345.5" cy="192.5" r="1.3" fill="#f4eef8"/>
+              <circle cx="300.7" cy="210.2" r="5.8" fill="#d7b8e6"/>
+              <circle cx="300.7" cy="210.2" r="1.3" fill="#f4eef8"/>
+              <circle cx="333.6" cy="209.3" r="5.2" fill="#d7b8e6"/>
+              <circle cx="333.6" cy="209.3" r="1.3" fill="#f4eef8"/>
+              <circle cx="346.2" cy="207.9" r="5.6" fill="#e4b5cf"/>
+              <circle cx="346.2" cy="207.9" r="1.3" fill="#f4eef8"/>
+              <circle cx="325.2" cy="197.4" r="5.3" fill="#9fb3e3"/>
+              <circle cx="325.2" cy="197.4" r="1.3" fill="#f4eef8"/>
+              <circle cx="318.2" cy="231.6" r="5.2" fill="#e4b5cf"/>
+              <circle cx="318.2" cy="231.6" r="1.3" fill="#f4eef8"/>
+              <circle cx="334.6" cy="188.6" r="5.1" fill="#e4b5cf"/>
+              <circle cx="334.6" cy="188.6" r="1.3" fill="#f4eef8"/>
+              <circle cx="315.5" cy="225.9" r="5.5" fill="#c9a6da"/>
+              <circle cx="315.5" cy="225.9" r="1.3" fill="#f4eef8"/>
+              <circle cx="323.2" cy="190.3" r="5.2" fill="#d7b8e6"/>
+              <circle cx="323.2" cy="190.3" r="1.3" fill="#f4eef8"/>
+              <circle cx="314.6" cy="217.2" r="5.5" fill="#e4b5cf"/>
+              <circle cx="314.6" cy="217.2" r="1.3" fill="#f4eef8"/>
+              <circle cx="307.6" cy="216.5" r="6.5" fill="#bcaee6"/>
+              <circle cx="307.6" cy="216.5" r="1.3" fill="#f4eef8"/>
+              <circle cx="352.0" cy="195.8" r="5.1" fill="#bcaee6"/>
+              <circle cx="352.0" cy="195.8" r="1.3" fill="#f4eef8"/>
+              <circle cx="349.1" cy="199.2" r="5.2" fill="#d7b8e6"/>
+              <circle cx="349.1" cy="199.2" r="1.3" fill="#f4eef8"/>
+              <circle cx="337.7" cy="214.8" r="6.2" fill="#e4b5cf"/>
+              <circle cx="337.7" cy="214.8" r="1.3" fill="#f4eef8"/>
+              <circle cx="352.9" cy="217.3" r="5.6" fill="#a9b8e8"/>
+              <circle cx="352.9" cy="217.3" r="1.3" fill="#f4eef8"/>
+              <circle cx="306.5" cy="212.6" r="5.3" fill="#d7b8e6"/>
+              <circle cx="306.5" cy="212.6" r="1.3" fill="#f4eef8"/>
+              <circle cx="342.3" cy="199.6" r="6.4" fill="#9fb3e3"/>
+              <circle cx="342.3" cy="199.6" r="1.3" fill="#f4eef8"/>
+              <circle cx="329.5" cy="213.0" r="6.7" fill="#a9b8e8"/>
+              <circle cx="329.5" cy="213.0" r="1.3" fill="#f4eef8"/>
+              <circle cx="307.6" cy="210.9" r="6.1" fill="#9fb3e3"/>
+              <circle cx="307.6" cy="210.9" r="1.3" fill="#f4eef8"/>
+              <circle cx="336.9" cy="200.8" r="6.6" fill="#bcaee6"/>
+              <circle cx="336.9" cy="200.8" r="1.3" fill="#f4eef8"/>
+              <circle cx="344.9" cy="190.0" r="5.6" fill="#bcaee6"/>
+              <circle cx="344.9" cy="190.0" r="1.3" fill="#f4eef8"/>
+              <circle cx="322.1" cy="215.7" r="5.1" fill="#c9a6da"/>
+              <circle cx="322.1" cy="215.7" r="1.3" fill="#f4eef8"/>
+              <circle cx="308.3" cy="209.5" r="5.5" fill="#d7b8e6"/>
+              <circle cx="308.3" cy="209.5" r="1.3" fill="#f4eef8"/>
+              <circle cx="341.5" cy="216.3" r="5.1" fill="#a9b8e8"/>
+              <circle cx="341.5" cy="216.3" r="1.3" fill="#f4eef8"/>
+              <circle cx="355.4" cy="210.7" r="5.5" fill="#c9a6da"/>
+              <circle cx="355.4" cy="210.7" r="1.3" fill="#f4eef8"/>
+              <circle cx="338.2" cy="211.1" r="6.3" fill="#c9a6da"/>
+              <circle cx="338.2" cy="211.1" r="1.3" fill="#f4eef8"/>
+              <circle cx="327.2" cy="205.3" r="4.9" fill="#d7b8e6"/>
+              <circle cx="327.2" cy="205.3" r="1.3" fill="#f4eef8"/>
+              <circle cx="344.2" cy="193.1" r="6.7" fill="#c9a6da"/>
+              <circle cx="344.2" cy="193.1" r="1.3" fill="#f4eef8"/>
+              <circle cx="321.1" cy="221.4" r="6.6" fill="#e4b5cf"/>
+              <circle cx="321.1" cy="221.4" r="1.3" fill="#f4eef8"/>
+              <circle cx="330.0" cy="187.2" r="6.1" fill="#e4b5cf"/>
+              <circle cx="330.0" cy="187.2" r="1.3" fill="#f4eef8"/>
+              <circle cx="335.0" cy="217.6" r="5.0" fill="#d7b8e6"/>
+              <circle cx="335.0" cy="217.6" r="1.3" fill="#f4eef8"/>
+              <circle cx="306.9" cy="199.6" r="5.6" fill="#c9a6da"/>
+              <circle cx="306.9" cy="199.6" r="1.3" fill="#f4eef8"/>
+              <circle cx="323.3" cy="224.0" r="6.0" fill="#e4b5cf"/>
+              <circle cx="323.3" cy="224.0" r="1.3" fill="#f4eef8"/>
+              <circle cx="327.8" cy="214.1" r="5.8" fill="#9fb3e3"/>
+              <circle cx="327.8" cy="214.1" r="1.3" fill="#f4eef8"/>
+              <circle cx="301.8" cy="217.2" r="5.8" fill="#bcaee6"/>
+              <circle cx="301.8" cy="217.2" r="1.3" fill="#f4eef8"/>
+              <circle cx="346.8" cy="220.2" r="5.8" fill="#a9b8e8"/>
+              <circle cx="346.8" cy="220.2" r="1.3" fill="#f4eef8"/>
+              <circle cx="322.1" cy="193.8" r="6.0" fill="#9fb3e3"/>
+              <circle cx="322.1" cy="193.8" r="1.3" fill="#f4eef8"/>
+              <circle cx="339.6" cy="209.0" r="6.6" fill="#c9a6da"/>
+              <circle cx="339.6" cy="209.0" r="1.3" fill="#f4eef8"/>
+              <circle cx="324.3" cy="199.3" r="6.1" fill="#bcaee6"/>
+              <circle cx="324.3" cy="199.3" r="1.3" fill="#f4eef8"/>
+              <circle cx="352.8" cy="206.1" r="6.0" fill="#c9a6da"/>
+              <circle cx="352.8" cy="206.1" r="1.3" fill="#f4eef8"/>
+              <circle cx="312.6" cy="193.4" r="5.5" fill="#a9b8e8"/>
+              <circle cx="312.6" cy="193.4" r="1.3" fill="#f4eef8"/>
+              <circle cx="342.7" cy="235.0" r="5.4" fill="#bcaee6"/>
+              <circle cx="342.7" cy="235.0" r="1.3" fill="#f4eef8"/>
+              <circle cx="306.8" cy="210.5" r="6.7" fill="#e4b5cf"/>
+              <circle cx="306.8" cy="210.5" r="1.3" fill="#f4eef8"/>
+              <circle cx="323.0" cy="213.0" r="6.1" fill="#d7b8e6"/>
+              <circle cx="323.0" cy="213.0" r="1.3" fill="#f4eef8"/>
+              <circle cx="327.1" cy="190.3" r="4.9" fill="#9fb3e3"/>
+              <circle cx="327.1" cy="190.3" r="1.3" fill="#f4eef8"/>
+              <circle cx="334.2" cy="202.3" r="6.4" fill="#a9b8e8"/>
+              <circle cx="334.2" cy="202.3" r="1.3" fill="#f4eef8"/>
+              <circle cx="338.5" cy="207.2" r="5.2" fill="#c9a6da"/>
+              <circle cx="338.5" cy="207.2" r="1.3" fill="#f4eef8"/>
+              <circle cx="314.2" cy="193.7" r="4.9" fill="#d7b8e6"/>
+              <circle cx="314.2" cy="193.7" r="1.3" fill="#f4eef8"/>
+              <circle cx="332.1" cy="219.1" r="5.5" fill="#a9b8e8"/>
+              <circle cx="332.1" cy="219.1" r="1.3" fill="#f4eef8"/>
+              <circle cx="341.1" cy="196.7" r="5.8" fill="#bcaee6"/>
+              <circle cx="341.1" cy="196.7" r="1.3" fill="#f4eef8"/>
+              <circle cx="342.9" cy="225.0" r="5.9" fill="#a9b8e8"/>
+              <circle cx="342.9" cy="225.0" r="1.3" fill="#f4eef8"/>
+              <circle cx="310.7" cy="200.4" r="5.5" fill="#d7b8e6"/>
+              <circle cx="310.7" cy="200.4" r="1.3" fill="#f4eef8"/>
+              <circle cx="356.8" cy="212.0" r="6.8" fill="#bcaee6"/>
+              <circle cx="356.8" cy="212.0" r="1.3" fill="#f4eef8"/>
+              <circle cx="323.6" cy="226.9" r="6.6" fill="#a9b8e8"/>
+              <circle cx="323.6" cy="226.9" r="1.3" fill="#f4eef8"/>
+              <circle cx="324.6" cy="232.0" r="5.6" fill="#e4b5cf"/>
+              <circle cx="324.6" cy="232.0" r="1.3" fill="#f4eef8"/>
+              <circle cx="327.2" cy="218.4" r="6.6" fill="#e4b5cf"/>
+              <circle cx="327.2" cy="218.4" r="1.3" fill="#f4eef8"/>
+              <circle cx="333.0" cy="219.8" r="5.8" fill="#c9a6da"/>
+              <circle cx="333.0" cy="219.8" r="1.3" fill="#f4eef8"/>
+              <circle cx="327.8" cy="219.7" r="5.2" fill="#d7b8e6"/>
+              <circle cx="327.8" cy="219.7" r="1.3" fill="#f4eef8"/>
+              <circle cx="352.0" cy="227.2" r="6.6" fill="#a9b8e8"/>
+              <circle cx="352.0" cy="227.2" r="1.3" fill="#f4eef8"/>
+              <circle cx="312.8" cy="232.4" r="6.8" fill="#c9a6da"/>
+              <circle cx="312.8" cy="232.4" r="1.3" fill="#f4eef8"/>
+            </g>
+            <g>
+              <ellipse cx="302" cy="238" rx="11" ry="9.3" fill="#bdb6e4"/>
+              <circle cx="303.0" cy="244.4" r="5.4" fill="#d7b8e6"/>
+              <circle cx="303.0" cy="244.4" r="1.3" fill="#f4eef8"/>
+              <circle cx="311.3" cy="234.7" r="5.0" fill="#e4b5cf"/>
+              <circle cx="311.3" cy="234.7" r="1.3" fill="#f4eef8"/>
+              <circle cx="297.9" cy="236.3" r="5.4" fill="#a9b8e8"/>
+              <circle cx="297.9" cy="236.3" r="1.3" fill="#f4eef8"/>
+              <circle cx="294.7" cy="246.1" r="5.7" fill="#a9b8e8"/>
+              <circle cx="294.7" cy="246.1" r="1.3" fill="#f4eef8"/>
+              <circle cx="293.5" cy="234.4" r="6.4" fill="#bcaee6"/>
+              <circle cx="293.5" cy="234.4" r="1.3" fill="#f4eef8"/>
+              <circle cx="312.4" cy="238.4" r="6.2" fill="#e4b5cf"/>
+              <circle cx="312.4" cy="238.4" r="1.3" fill="#f4eef8"/>
+              <circle cx="313.6" cy="237.8" r="6.7" fill="#a9b8e8"/>
+              <circle cx="313.6" cy="237.8" r="1.3" fill="#f4eef8"/>
+              <circle cx="308.7" cy="236.7" r="5.9" fill="#d7b8e6"/>
+              <circle cx="308.7" cy="236.7" r="1.3" fill="#f4eef8"/>
+              <circle cx="303.6" cy="230.6" r="5.8" fill="#9fb3e3"/>
+              <circle cx="303.6" cy="230.6" r="1.3" fill="#f4eef8"/>
+              <circle cx="295.7" cy="241.8" r="6.7" fill="#9fb3e3"/>
+              <circle cx="295.7" cy="241.8" r="1.3" fill="#f4eef8"/>
+              <circle cx="294.4" cy="245.8" r="6.7" fill="#9fb3e3"/>
+              <circle cx="294.4" cy="245.8" r="1.3" fill="#f4eef8"/>
+              <circle cx="296.1" cy="237.9" r="5.6" fill="#a9b8e8"/>
+              <circle cx="296.1" cy="237.9" r="1.3" fill="#f4eef8"/>
+              <circle cx="302.1" cy="240.3" r="4.9" fill="#a9b8e8"/>
+              <circle cx="302.1" cy="240.3" r="1.3" fill="#f4eef8"/>
+              <circle cx="302.4" cy="235.8" r="6.4" fill="#9fb3e3"/>
+              <circle cx="302.4" cy="235.8" r="1.3" fill="#f4eef8"/>
+            </g>
+            <path d="M304 258 H356 L349 300 H311 Z" fill="#dca582"/>
+            <rect x="300" y="254" width="60" height="10" rx="4" fill="#e7b896"/>
+          </g>
+
+          <!-- watering can, hidden until the hydrangea is clicked -->
+          <g id="can">
+            <g class="can-body">
+              <path d="M382 158 L356 140" stroke="#7fa4bb" stroke-width="5" stroke-linecap="round"/>
+              <ellipse cx="354" cy="138.5" rx="4.5" ry="6" transform="rotate(-35 354 138.5)" fill="#6f95ad"/>
+              <path d="M388 142 C388 124 414 124 414 142" fill="none" stroke="#7fa4bb" stroke-width="4" stroke-linecap="round"/>
+              <rect x="378" y="140" width="36" height="30" rx="5" fill="#9cc0d6"/>
+              <rect x="378" y="140" width="36" height="7" rx="3" fill="#b9d5e6"/>
+            </g>
+            <g class="drops" fill="#86bcd8">
+              <ellipse class="drop d1" cx="347" cy="164" rx="1.6" ry="2.6"/>
+              <ellipse class="drop d2" cx="351" cy="166" rx="1.6" ry="2.6"/>
+              <ellipse class="drop d3" cx="343" cy="166" rx="1.6" ry="2.6"/>
+              <ellipse class="drop d4" cx="349" cy="162" rx="1.6" ry="2.6"/>
+            </g>
+          </g>
+
+          <!-- ===== Laptop (click: pause and restart the code) ===== -->
+          <g id="laptop" class="clickable" tabindex="0" role="button" aria-label="Pause or restart the code on the laptop">
+          <g filter="url(#paint)">
+            <rect x="420" y="110" width="320" height="182" rx="10" fill="#6f7279"/>
+            <path d="M392 292 L768 292 L782 301 L378 301 Z" fill="#7d8087"/>
+            <path d="M548 292 H612" stroke="#55585e" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <!-- the screen itself stays crisp so the code is readable -->
+          <rect x="430" y="120" width="300" height="164" rx="3" fill="#1f2228"/>
+          <rect x="430" y="120" width="300" height="10" fill="#2b2f37"/>
+          <g fill="#565c66"><circle cx="437" cy="125" r="1.8"/><circle cx="443" cy="125" r="1.8"/><circle cx="449" cy="125" r="1.8"/></g>
+          <text x="580" y="127.5" font-family="Courier Prime, monospace" font-size="6" fill="#8a909a" text-anchor="middle">silk_sans.py</text>
+          <line x1="589" y1="130" x2="589" y2="284" stroke="#30353e" stroke-width="1"/>
+          <!-- code pane: filled in by bench.js -->
+          <g id="code" font-family="Courier Prime, monospace" font-size="7"></g>
+          <!-- plot pane -->
+          <text x="596" y="139" font-family="Courier Prime, monospace" font-size="6" fill="#8a909a">Plots</text>
+          <rect x="598" y="143" width="126" height="132" fill="#fbfaf6"/>
+          <path d="M610 150 V262 H720" fill="none" stroke="#9a968e" stroke-width="0.8"/>
+          <text x="666" y="272" font-family="Courier Prime, monospace" font-size="5.5" fill="#6d6a64" text-anchor="middle">q (1/Å)</text>
+          <text x="604" y="206" font-family="Courier Prime, monospace" font-size="5.5" fill="#6d6a64" text-anchor="middle" transform="rotate(-90 604 206)">I(q)</text>
+          <g id="plot"></g>
+          </g>
+
+          <!-- ===== Record player (click: stop and start) ===== -->
+          <g id="record" class="clickable" tabindex="0" role="button" aria-label="Stop or start the record">
+          <g filter="url(#paint)">
+            <path d="M802 247 L998 247 L1006 262 L794 262 Z" fill="#c99e72"/>
+            <rect x="794" y="262" width="212" height="36" rx="5" fill="#a97c55"/>
+            <circle cx="980" cy="280" r="5" fill="#e6d3bb"/>
+            <circle cx="962" cy="280" r="5" fill="#e6d3bb"/>
+          </g>
+          <!-- the vinyl, squashed to look like it's lying flat, spinning -->
+          <g transform="translate(882 254) scale(1 0.3)">
+            <g class="vinyl">
+              <circle r="70" fill="#cf2436"/>
+              <circle r="60" fill="none" stroke="#b51d2d" stroke-width="2"/>
+              <circle r="49" fill="none" stroke="#b51d2d" stroke-width="2"/>
+              <circle r="38" fill="none" stroke="#b51d2d" stroke-width="1.5"/>
+              <path d="M0 0 L66 -22 A70 70 0 0 1 70 0 Z" fill="#ffffff" opacity="0.18"/>
+              <circle r="25" fill="#f5f2ee"/>
+              <text y="4" font-family="Kalam, cursive" font-size="10.5" fill="#cf2436" text-anchor="middle">ARIRANG</text>
+              <circle r="2.5" fill="#cfc9bf"/>
+            </g>
+          </g>
+          <g filter="url(#paint)">
+            <circle cx="982" cy="252" r="7" fill="#dcdcdc"/>
+            <path d="M982 252 L958 240 L930 250" fill="none" stroke="#d6d6d6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="924" y="246" width="9" height="6" rx="1.5" fill="#bcbcbc"/>
+          </g>
+          <!-- floating notes -->
+          <g class="notes">
+            <use href="#note1" x="878" y="200" width="18" height="27" fill="#8cc063" stroke="#8cc063" stroke-width="2" class="note n1"/>
+            <use href="#note2" x="900" y="196" width="26" height="26" fill="#e3a6b4" class="note n2"/>
+            <use href="#note1" x="862" y="204" width="15" height="22" fill="#a9cfe6" stroke="#a9cfe6" stroke-width="2" class="note n3"/>
+          </g>
+          </g>
+
+          <!-- ===== Cup of tea (between the record player and the frame) ===== -->
+          <g transform="translate(272 0)" id="tea">
+            <rect x="738" y="228" width="56" height="74" fill="transparent"/>
+          <g filter="url(#paint)">
+            <path d="M776 275 C791 275 791 293 775 291" fill="none" stroke="#efdbe0" stroke-width="5" stroke-linecap="round"/>
+            <path d="M743 267 H779 L775 295 Q774 300 769 300 H753 Q748 300 747 295 Z" fill="#efdbe0"/>
+            <ellipse cx="761" cy="267.5" rx="18" ry="3.6" fill="#b58658"/>
+            <path d="M769 267 L774 261 L780 283" fill="none" stroke="#eae3d6" stroke-width="1"/>
+            <rect x="776" y="282" width="9" height="11" rx="1" fill="#8cc063"/>
+          </g>
+          <g class="steam" fill="none" stroke="#c9c1b3" stroke-width="2" stroke-linecap="round">
+            <path class="s1" d="M755 258 C750 250 760 244 755 234"/>
+            <path class="s2" d="M765 258 C760 250 770 244 765 234"/>
+          </g>
+          </g>
+
+          <!-- ===== Picture frame with your travel photo (images/hiking.jpg) ===== -->
+          <g transform="translate(22 0)" id="frame">
+          <g filter="url(#paint)">
+            <path d="M1118 240 L1150 300" stroke="#9c7650" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <!-- painted mountains show until images/hiking.jpg is added -->
+          <g clip-path="url(#photo-hole)">
+            <rect x="1057" y="190" width="71" height="94" fill="#d3e3ea"/>
+            <circle cx="1110" cy="212" r="8" fill="#f3e3b3"/>
+            <path d="M1050 284 L1078 236 L1094 256 L1110 230 L1135 284 Z" fill="#9db58a"/>
+            <path d="M1050 284 L1072 258 L1092 274 L1135 262 L1135 284 Z" fill="#7f9a73"/>
+            <image href="images/hiking.jpg" x="1057" y="190" width="71" height="94" preserveAspectRatio="xMidYMid slice" class="photo-img" onerror="this.remove()"/>
+          </g>
+          <g filter="url(#paint)">
+            <path fill-rule="evenodd" fill="#c9a27a" d="M1045 178 H1140 V298 H1045 Z M1057 190 V284 H1128 V190 Z"/>
+          </g>
+            <!-- the note that shows on hover: change the place name here -->
+            <g class="frame-note">
+              <rect x="970" y="146" width="166" height="32" fill="#fbfaf6"/>
+              <rect x="1038" y="141" width="30" height="10" fill="rgba(226,212,176,0.8)"/>
+              <text x="1053" y="167" font-family="Kalam, cursive" font-size="14" fill="#2b2622" text-anchor="middle">Loch Ard Gorge, Australia</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <!-- working rule, always under the bench -->
+      <div class="bench-intro">
+        <div class="piece grid-paper tagline">
+          <p>"Sustainable and high-performing products should be one and the same."</p>
+          <p class="sign">- my working rule</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT: the collage ============ -->
+    <section class="hero" id="about">
+
+      <!-- Doodle on the left. Replace with your own scan: images/doodle-flask.png -->
+      <img class="doodle doodle-left" src="images/doodle-flask.png" alt="" onerror="this.remove()">
+
+      <!-- Kraft paper card with your intro -->
+      <div class="piece kraft torn hero-card">
+        <svg class="staple" viewBox="0 0 72 18" aria-hidden="true">
+          <defs>
+            <linearGradient id="stapleMetal" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fbfbfb"/>
+              <stop offset="0.3" stop-color="#d2d5d9"/>
+              <stop offset="0.65" stop-color="#8f949a"/>
+              <stop offset="1" stop-color="#b7bbc0"/>
+            </linearGradient>
+            <linearGradient id="stapleEnds" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#000" stop-opacity="0.35"/>
+              <stop offset="0.07" stop-color="#000" stop-opacity="0"/>
+              <stop offset="0.93" stop-color="#000" stop-opacity="0"/>
+              <stop offset="1" stop-color="#000" stop-opacity="0.35"/>
+            </linearGradient>
+            <filter id="stapleBlur" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="0.9"/></filter>
+          </defs>
+          <!-- dents in the paper where the legs go through -->
+          <ellipse cx="7" cy="9.6" rx="3.4" ry="2.4" fill="#5a4530" opacity="0.35"/>
+          <ellipse cx="65" cy="9.6" rx="3.4" ry="2.4" fill="#5a4530" opacity="0.35"/>
+          <ellipse cx="7" cy="11.4" rx="3.2" ry="1.4" fill="#fff" opacity="0.18"/>
+          <ellipse cx="65" cy="11.4" rx="3.2" ry="1.4" fill="#fff" opacity="0.18"/>
+          <!-- soft shadow under the staple -->
+          <rect x="7" y="9.2" width="59" height="3.6" rx="1.8" fill="#2a1c10" opacity="0.4" filter="url(#stapleBlur)"/>
+          <!-- the metal crown -->
+          <rect x="6" y="6.2" width="60" height="4.2" rx="2" fill="url(#stapleMetal)"/>
+          <rect x="6" y="6.2" width="60" height="4.2" rx="2" fill="url(#stapleEnds)"/>
+          <path d="M9 7 H63" stroke="#fff" stroke-width="0.6" stroke-linecap="round" opacity="0.85"/>
+        </svg>
+        <h2 class="card-title">Juan(ita) here!</h2>
+        <span class="ink-line"></span>
+        <p class="typed">I'm a biotechnologist with a PhD in biochemistry from Lund University. Jamaican heritage, grew up in Canada, and now Swedish too. <span class="flags" aria-label="Jamaica, Canada and Sweden">
+          <svg class="flag" viewBox="0 0 48 24" aria-hidden="true"><rect width="48" height="24" fill="#000"/><path d="M0 0 H48 L24 12 Z M0 24 H48 L24 12 Z" fill="#009b3a"/><path d="M0 0 L48 24 M48 0 L0 24" stroke="#fed100" stroke-width="3.4"/></svg>
+          <svg class="flag" viewBox="0 0 48 24" aria-hidden="true"><rect width="48" height="24" fill="#fff"/><rect width="12" height="24" fill="#d52b1e"/><rect x="36" width="12" height="24" fill="#d52b1e"/><path fill="#d52b1e" d="M24 4 L25.5 7.5 L27.5 6.8 L27 10.5 L29.8 8.5 L30.5 10 L32.5 9.6 L31.5 12.8 L33 13.6 L28.3 17.4 L28.8 18.8 L24.5 18.2 L24.4 21.5 L23.6 21.5 L23.5 18.2 L19.2 18.8 L19.7 17.4 L15 13.6 L16.5 12.8 L15.5 9.6 L17.5 10 L18.2 8.5 L21 10.5 L20.5 6.8 L22.5 7.5 Z"/></svg>
+          <svg class="flag" viewBox="0 0 32 20" aria-hidden="true"><rect width="32" height="20" fill="#006aa7"/><rect x="10" width="4" height="20" fill="#fecc02"/><rect y="8" width="32" height="4" fill="#fecc02"/></svg>
+        </span></p>
+        <p class="typed">I speak English (native) and Swedish (B1), and I'm learning Spanish.</p>
+        <p class="typed">I work with proteins and enzymes, from gene design and expression to purification. I characterise them with spectroscopy and small-angle neutron and X-ray scattering (SANS/SAXS). I've also used enzymes to turn oat side streams into something useful. I like making things with biology while cutting waste.</p>
+        <p class="typed">I came into my PhD with little coding or scattering experience and left comfortable with both. Turns out I like a good challenge.</p>
+        <p class="typed">I'm curious about a lot of things, from teaching myself to build this website to digging into questions nobody has answered yet. I'm a social person who values community and enjoys working in mixed teams, but I also like focused time on my own.</p>
+        <p class="typed">Outside the lab, I spend time with friends and family, hike and lift weights. I also knit, sew my own clothes and appreciate taking the time to cook food from different cultures. I love live music, Formula 1 and K-pop, and most of all travelling: 30+ countries on five continents so far.</p>
+        <!-- Travel map: dotted map from Copenhagen to Seoul with a paper plane -->
+        <!-- travel map with the Exploring note tucked next to it -->
+        <div class="map-row">
+          <div class="piece travel-card">
+            <div class="travel-map">
+              <img src="images/map-dots.svg" alt="Dotted map of Europe and Asia">
+              <svg viewBox="0 0 600 319" aria-hidden="true">
+                <path id="flight" d="M90.4 133.2 Q 300 10 527.8 235.2" fill="none" stroke="#2b2622" stroke-width="1.6" stroke-dasharray="5 6" stroke-linecap="round"/>
+                <circle cx="90.4" cy="133.2" r="4.5" fill="#ee8434" stroke="#fdfcf8" stroke-width="2"/>
+                <circle cx="527.8" cy="235.2" r="4.5" fill="#cd2e3a" stroke="#fdfcf8" stroke-width="2"/>
+                <text x="40" y="155.3" class="map-label">Copenhagen</text>
+                <text x="519.8" y="275.2" class="map-label">Seoul</text>
+                <g class="plane">
+                  <path d="M-11 -7 L12 0 L-11 7 L-6 0 Z" fill="#fdfcf8" stroke="#2b2622" stroke-width="1.4" stroke-linejoin="round"/>
+                  <path d="M-6 0 L12 0" stroke="#2b2622" stroke-width="1"/>
+                  <animateMotion dur="7s" repeatCount="indefinite" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="linear">
+                    <mpath href="#flight"/>
+                  </animateMotion>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <div class="piece notepad torn-side hero-notes exploring-note">
+            <p class="hand-title">Exploring:</p>
+            <ul class="checklist interests">
+              <li>Project management</li>
+              <li>Lab automation</li>
+              <li><i>De novo</i> protein design</li>
+            </ul>
+            <!-- little pen star doodle -->
+            <svg class="pen-star" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 L20 37 M5 12 L35 28 M5 28 L35 12"/></svg>
+          </div>
+        </div>
+        <div class="buttons">
+          <a class="btn-dark" href="#contact">Get in touch &rarr;</a>
+          <a class="btn-line" href="#publications">Read my papers</a>
+        </div>
+      </div>
+
+      <a class="to-top" href="#top">Back to top &uarr;</a>
+    </section>
+
+
+    <!-- ============ EXPERIENCE: a notebook page ============ -->
+    <section class="band" id="experience">
+      <div class="section-head">
+        <h2>Experiences</h2>
+      </div>
+
+      <div class="piece notebook-page">
+        <p class="exp-sub">Professional</p>
+        <ol class="entries">
+          <li>
+            <span class="date">12.2026 &ndash;<br>now</span>
+            <div>
+              <h3>Research Engineer</h3>
+              <p class="where">Lund Protein Production Platform (LP3), Lund University</p>
+              <p>Developing a low-cost method for producing deuterated proteins in insect cells for neutron scattering. My focus is methodology and process development. The case study is a pair of human enzymes involved in viral infection.</p>
+            </div>
+          </li>
+          <li class="has-spider">
+            <!-- spider on a silk thread, a nod to the silk PhD -->
+            <svg class="spider spider-phd" viewBox="0 0 60 90" aria-hidden="true">
+              <path d="M30 0 V48" stroke-width="1"/>
+              <path d="M20 55 L11 46 L3 50 M18 60 L8 56 L1 62 M18 66 L8 69 L3 77 M21 71 L14 79 L12 87 M40 55 L49 46 L57 50 M42 60 L52 56 L59 62 M42 66 L52 69 L57 77 M39 71 L46 79 L48 87" stroke-width="1.7"/>
+              <circle cx="30" cy="62" r="12.5" class="ink-fill"/>
+              <path d="M42.5 62.0 L45.4 63.5 M42.3 64.0 L45.0 65.9 M41.9 65.9 L44.2 68.2 M41.1 67.7 L43.0 70.4 M40.1 69.3 L41.6 72.3 M38.8 70.8 L39.8 74.0 M37.3 72.1 L37.8 75.4 M35.7 73.1 L35.6 76.4 M33.9 73.9 L33.3 77.1 M32.0 74.3 L30.9 77.5 M30.0 74.5 L28.5 77.4 M28.0 74.3 L26.1 77.0 M26.1 73.9 L23.8 76.2 M24.3 73.1 L21.6 75.0 M22.7 72.1 L19.7 73.6 M21.2 70.8 L18.0 71.8 M19.9 69.3 L16.6 69.8 M18.9 67.7 L15.6 67.6 M18.1 65.9 L14.9 65.3 M17.7 64.0 L14.5 62.9 M17.5 62.0 L14.6 60.5 M17.7 60.0 L15.0 58.1 M18.1 58.1 L15.8 55.8 M18.9 56.3 L17.0 53.6 M19.9 54.7 L18.4 51.7 M21.2 53.2 L20.2 50.0 M22.7 51.9 L22.2 48.6 M24.3 50.9 L24.4 47.6 M26.1 50.1 L26.7 46.9 M28.0 49.7 L29.1 46.5 M30.0 49.5 L31.5 46.6 M32.0 49.7 L33.9 47.0 M33.9 50.1 L36.2 47.8 M35.7 50.9 L38.4 49.0 M37.3 51.9 L40.3 50.4 M38.8 53.2 L42.0 52.2 M40.1 54.7 L43.4 54.2 M41.1 56.3 L44.4 56.4 M41.9 58.1 L45.1 58.7 M42.3 60.0 L45.5 61.1" stroke-width="1.2"/>
+              <circle cx="24.6" cy="59" r="5.4" fill="#fff" stroke-width="0.8"/><circle cx="35.4" cy="59" r="5.4" fill="#fff" stroke-width="0.8"/>
+              <circle cx="25.6" cy="60.4" r="2.5" class="ink-fill"/><circle cx="34.4" cy="60.4" r="2.5" class="ink-fill"/>
+            </svg>
+            <span class="date">07.2021 &ndash;<br>03.2026</span>
+            <div>
+              <h3>PhD, Pure and Applied Biochemistry</h3>
+              <p class="where">Lund University, within LP3</p>
+              <p>PhD on how silk and pea proteins assemble, for sustainable biomaterials and food. I engineered and screened 18 silk constructs, mainly in <i>E. coli</i> but also in yeast and insect cells, and found the strain and conditions that gave stable, recoverable protein. I also characterised other silk proteins in solution by fluorescence, UV, DLS, FTIR and SANS/SAXS. On the computational side, I worked on structural modelling and coarse-grained simulations of a multi-domain spidroin.</p>
+            </div>
+          </li>
+          <li class="has-koala">
+            <!-- koala on a branch, for the Australia secondment -->
+            <svg class="koala" viewBox="0 0 70 70" aria-hidden="true">
+              <path d="M6 58 C24 50 44 44 66 30"/>
+              <path d="M56 36 C59 40 60 44 59 48"/><path d="M59 48 C55 47 54 44 56 42 C58 43 59 45 59 48 Z M58 41 C61 40 63 42 63 44 C61 44 59 43 58 41 Z" stroke-width="1"/>
+              <path d="M24 50 C21 41 23 33 28 30 M42 44 C45 38 44 32 40 29"/>
+              <path d="M27 31 C23 29 21 24 22 19 C23 13 28 9 35 9 C42 9 47 13 48 19 C49 25 46 29 41 31 C37 33 31 33 27 31 Z"/>
+              <path d="M23 17 C17 17 13 13 14 8 C15 4 20 3 24 5 C27 7 27 11 26 13"/>
+              <path d="M47 17 C53 17 57 13 56 8 C55 4 50 3 46 5 C43 7 43 11 44 13"/>
+              <path d="M18 9 C19 11 21 12 23 12 M52 9 C51 11 49 12 47 12" stroke-width="0.9"/>
+              <path d="M32 18 C32 15 38 15 38 18 L38 23 C38 26 32 26 32 23 Z" class="ink-fill"/>
+              <circle cx="28.5" cy="17.5" r="1" class="ink-fill"/><circle cx="41.5" cy="17.5" r="1" class="ink-fill"/>
+              <path d="M32 28 C34 29 36 29 38 28" stroke-width="0.9"/>
+              <path d="M26 47 C28 49 30 49 31 47 M37 45 C39 47 41 46 42 44" stroke-width="1"/>
+            </svg>
+            <span class="date">08.2024 &ndash;<br>01.2025</span>
+            <div>
+              <h3>Secondment, ACNS and NDF</h3>
+              <p class="where">ANSTO, Sydney, Australia</p>
+              <p>Learned more about small-angle neutron scattering, from the fundamentals to planning experiments and analysing the data. I also got to see what it is like to work at a neutron facility. Colleagues there taught me how to produce deuterated proteins in <i>E. coli</i> and shaped my interest in protein science and biophysics.</p>
+            </div>
+          </li>
+          <li class="has-sketch">
+            <!-- bioreactor sketch for the Karolinska role -->
+            <svg class="sketch bioreactor" viewBox="0 0 70 70" aria-hidden="true">
+              <rect x="29" y="4" width="12" height="8" rx="1.5"/>
+              <path d="M35 12 V56"/>
+              <path d="M20 16 H50 M21 16 V18 H49 V16"/>
+              <path d="M22 18 V58 C22 62 25 64 29 64 H41 C45 64 48 62 48 58 V18"/>
+              <path d="M22 30 C26 28.5 30 31.5 35 30 C40 28.5 44 31.5 48 30"/>
+              <path d="M29 54 H41 M29 51 V57 M41 51 V57"/>
+              <path d="M29 42 H41 M29 39 V45 M41 39 V45" stroke-width="1"/>
+              <path d="M25 16 V8 C25 5 21 4 17 6 M45 16 V10 C45 7 49 6 52 8 M27 16 V22 M43 16 V26" stroke-width="1"/>
+              <circle cx="26" cy="49" r="1.1"/><circle cx="44" cy="46" r="1.3"/><circle cx="27" cy="37" r="0.9"/><circle cx="43" cy="36" r="1"/><circle cx="31" cy="59" r="0.9"/>
+              <path d="M18 64 H52" stroke-width="1"/>
+            </svg>
+            <span class="date">07.2019 &ndash;<br>06.2021</span>
+            <div>
+              <h3>Protein Engineer and Bioprocess Scientist</h3>
+              <p class="where">Karolinska Institutet, Stockholm</p>
+              <p>Designed, produced and purified around 30 silk protein variants for nerve regeneration and drug delivery, including aggregation-prone proteins in automated bioreactors up to 2 L. Co-authored six papers, one as co-first author.</p>
+            </div>
+          </li>
+        </ol>
+        <p class="exp-sub">Teaching</p>
+        <ol class="entries">
+          <li class="has-sketch">
+            <!-- blackboard with an enzyme kinetics curve, for the teaching role -->
+            <svg class="sketch blackboard" viewBox="0 0 70 70" aria-hidden="true">
+              <rect x="8" y="12" width="54" height="36" rx="1.5"/>
+              <rect x="11" y="15" width="48" height="30" rx="0.5" stroke-width="0.9"/>
+              <path d="M15 40 V20 M15 40 H38" stroke-width="0.9"/>
+              <path d="M16 39 C20 28 25 24 36 22.5" stroke-width="1"/>
+              <path d="M42 22 H55 M42 27 H52 M42 32 H54 M42 37 H49" stroke-width="0.8"/>
+              <path d="M6 48 H64"/>
+              <path d="M50 46.5 H56" stroke-width="2"/>
+              <path d="M16 48 L12 64 M54 48 L58 64 M14 56 H56" stroke-width="1.1"/>
+            </svg>
+            <span class="date">01.2022 &ndash;<br>01.2025</span>
+            <div>
+              <h3>Laboratory Teaching Supervisor</h3>
+              <p class="where">Lund University, during my PhD</p>
+              <p>Designed and ran hands-on biochemistry training in protein purification and enzyme kinetics for about 60 students a year.</p>
+            </div>
+          </li>
+          <li>
+            <span class="date">08.2018 &ndash;<br>10.2018</span>
+            <div>
+              <h3>Supplemental Instruction Leader, Bioprocess Technology</h3>
+              <p class="where">Lund University</p>
+              <p>Co-led sessions on fermentation, downstream processing and industrial workflows for about 30 students.</p>
+            </div>
+          </li>
+        </ol>
+        <p class="exp-sub">Education</p>
+        <ol class="entries">
+          <li>
+            <span class="date">08.2017 &ndash;<br>06.2019</span>
+            <div>
+              <h3>MSc, Biotechnology</h3>
+              <p class="where">Lund University</p>
+              <p>Bioprocessing and enzyme technology. Thesis with Lantmännen and Nouryon on enzymatic valorisation of oat side streams, leading to a peer-reviewed paper.</p>
+            </div>
+          </li>
+          <li>
+            <span class="date">09.2013 &ndash;<br>06.2017</span>
+            <div>
+              <h3>BSc, Microbiology, minor in Biotechnology</h3>
+              <p class="where">University of Guelph, Canada</p>
+              <p>Thesis on high-throughput screening for inhibitors of <i>S. aureus</i> O-acetyltransferase.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <a class="to-top" href="#top">Back to top &uarr;</a>
+    </section>
+
+
+    <!-- ============ RESEARCH: "from the lab notebook" ============ -->
+    <section class="band" id="research">
+      <div class="section-head">
+        <h2>What I bring</h2>
+        <a class="small-link" href="#experience">See my experiences &rarr;</a>
+      </div>
+
+      <div class="skills-grid">
+        <article class="piece skill-card tilt-left">
+          <svg class="stamp ink-green" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" stroke-width="2.6"/><circle cx="30" cy="30" r="22.5" stroke-width="1"/><path d="M25 15 h10 M27 15 v11 L19 43 h22 L33 26 v-11"/><path d="M22 36 h16"/><circle cx="28" cy="40" r="1.2"/><circle cx="33" cy="38.5" r="1"/></svg>
+          <h3>Protein production &amp; scale&#8209;up</h3>
+          <ul>
+            <li><i>E. coli</i> and insect cells (Sf9, Hi5)</li>
+            <li>Some <i>B. subtilis</i> and <i>Pichia</i></li>
+            <li>Cloning and construct design</li>
+            <li>Bioreactors, mg to gram scale</li>
+            <li>Deuterated proteins (ANSTO, LP3)</li>
+          </ul>
+        </article>
+
+        <article class="piece skill-card tilt-right-small">
+          <svg class="stamp ink-blue" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" stroke-width="2.6"/><circle cx="30" cy="30" r="22.5" stroke-width="1"/><rect x="17" y="16" width="26" height="28" rx="1.5"/><path d="M20 19 h5 M27.5 19 h5 M35 19 h5"/><path d="M20 25 h5 M20 30 h5 M20 35 h5 M20 40 h5" stroke-width="1.4"/><path d="M27.5 28 h5 M35 28 h5" stroke-width="3"/></svg>
+          <h3>Purification &amp; characterisation</h3>
+          <ul>
+            <li>ÄKTA: affinity, IEX and SEC</li>
+            <li>SDS-PAGE, western blot, HPLC</li>
+            <li>DLS, CD, FTIR, ThT, UV-Vis, fluorescence</li>
+          </ul>
+        </article>
+
+        <article class="piece skill-card tilt-left-small">
+          <svg class="stamp ink-blue" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" stroke-width="2.6"/><circle cx="30" cy="30" r="22.5" stroke-width="1"/><path d="M19 18 V42 H43"/><path d="M24 21 C30 21 31 27 34 31 S39 36 41 36.5"/><circle cx="26.5" cy="21.3" r="1.4"/><circle cx="32" cy="28" r="1.4"/><circle cx="37.5" cy="34.5" r="1.4"/></svg>
+          <h3>Data &amp; analysis</h3>
+          <ul>
+            <li>Processing, organising and analysing large SANS/SAXS datasets</li>
+            <li>Python for data processing and plotting</li>
+            <li>Comfortable using AI tools for coding and data work</li>
+            <li>Careful data logging and documentation</li>
+          </ul>
+        </article>
+
+        <article class="piece skill-card tilt-left-small">
+          <svg class="stamp ink-green" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" stroke-width="2.6"/><circle cx="30" cy="30" r="22.5" stroke-width="1"/><path d="M30 46 V14"/><ellipse cx="26" cy="20" rx="2.6" ry="4.2" transform="rotate(-30 26 20)"/><ellipse cx="34" cy="25" rx="2.6" ry="4.2" transform="rotate(30 34 25)"/><ellipse cx="26" cy="30" rx="2.6" ry="4.2" transform="rotate(-30 26 30)"/><ellipse cx="34" cy="35" rx="2.6" ry="4.2" transform="rotate(30 34 35)"/></svg>
+          <h3>Enzymes &amp; bioprocessing</h3>
+          <ul>
+            <li>Enzyme assays and kinetics</li>
+            <li>HPAEC-PAD and high-throughput screening</li>
+            <li>Enzymatic valorisation of oat side streams</li>
+          </ul>
+        </article>
+
+        <article class="piece skill-card tilt-right">
+          <svg class="stamp ink-red" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" stroke-width="2.6"/><circle cx="30" cy="30" r="22.5" stroke-width="1"/><path d="M15 19 h17 a3 3 0 0 1 3 3 v7 a3 3 0 0 1 -3 3 h-9 l-5 4 v-4 h-3 a3 3 0 0 1 -3 -3 v-7 a3 3 0 0 1 3 -3 z"/><path d="M38 26 h5 a3 3 0 0 1 3 3 v7 a3 3 0 0 1 -3 3 h-2 v4 l-5 -4 h-7 a3 3 0 0 1 -3 -3 v-2"/></svg>
+          <!-- conference photo: save it as images/conference.jpg -->
+          <img class="skill-photo" src="images/conference.jpg" alt="Juanita giving a talk at a conference" onerror="this.remove()">
+          <h3>Coordination &amp; communication</h3>
+          <ul>
+            <li>International collaborations across Europe and Australia</li>
+            <li>Conference talks, SwedNess and LINXS events</li>
+            <li>Service-minded, from commission retail and fast food jobs to LP3 project meetings</li>
+            <li>Project planning with Lantmännen and Nouryon</li>
+            <li>Planning experiments and beamtime</li>
+            <li>Teaching lab courses and training new users</li>
+          </ul>
+        </article>
+
+        <article class="piece skill-card tilt-right-small">
+          <svg class="stamp ink-red" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" stroke-width="2.6"/><circle cx="30" cy="30" r="22.5" stroke-width="1"/><path d="M30 42 C15 33 17 19 26 21 C28 21.5 29.3 23 30 24.5 C30.7 23 32 21.5 34 21 C43 19 45 33 30 42 Z"/></svg>
+          <h3>Volunteering</h3>
+          <ul>
+            <li>SwedNess student rep on a research trip to Japan</li>
+            <li>Student mentor at Guelph and Lund</li>
+            <li>Pink Programming and the Scientific Women's Academic Network</li>
+            <li>Volunteered building homes in Florida</li>
+          </ul>
+        </article>
+
+        <div class="fields">
+          <p class="hand-title">Areas of interest</p>
+          <span class="field-tag">Biosolutions</span>
+          <span class="field-tag">Biomaterials</span>
+          <span class="field-tag">Protein self-assembly</span>
+          <span class="field-tag">Food proteins</span>
+          <span class="field-tag">Drug delivery</span>
+          <span class="field-tag">Nerve regeneration</span>
+          <span class="field-tag">Enzyme technology</span>
+          <span class="field-tag">Sustainable bioprocessing</span>
+          <span class="field-tag">Neutron scattering</span>
+          <span class="field-tag">Deuteration</span>
+        </div>
+      </div>
+      <a class="to-top" href="#top">Back to top &uarr;</a>
+    </section>
+
+
+    <!-- ============ PUBLICATIONS + FILM STRIP + CONTACT ============ -->
+    <section class="band bottom-row">
+
+      <!-- Pink torn paper with publications -->
+      <div class="piece newsprint torn pubs" id="publications">
+        <div class="masthead">
+          <h2>Publications</h2>
+          <p class="dateline"><span>Nine papers and a thesis</span><span>2020 to 2026</span></p>
+        </div>
+        <p class="typed">A few highlights:</p>
+        <ul class="pub-list">
+          <li><a href="https://doi.org/10.1016/j.foodhyd.2026.112555" target="_blank" rel="noopener">Pea protein–carbohydrate co-gelation</a> <i>Food Hydrocolloids</i>, 2026 <span class="pub-tag">First author</span><span class="pub-note">How a shorter extraction of pea protein changes the gels it forms with starch when heated. Neutron scattering showed the two mostly ignore each other in solution but assemble together on heating.</span></li>
+          <li><a href="https://doi.org/10.1038/s42004-025-01875-7" target="_blank" rel="noopener">pH-triggered clustering in silk assembly</a> <i>Communications Chemistry</i>, 2026 <span class="pub-tag">First author</span><span class="pub-note">Slowly lowering the pH makes silk proteins cluster and build a network before they switch to β-sheets. Methanol skips these steps and makes them clump fast. Followed in real time with neutron scattering, turbidity and fluorescence.</span></li>
+            <li><a href="https://portal.research.lu.se/sv/publications/a-multimodal-lens-on-protein-assembly-from-silk-to-seeds/" target="_blank" rel="noopener">A Multimodal Lens on Protein Assembly: From Silk to Seeds</a> <i>Doctoral thesis, Lund University</i>, 2026<span class="pub-note">How proteins assemble, from silk to pea, followed in real time with neutron scattering and spectroscopy. Processing conditions decide which assembly path a protein takes.</span></li>
+        </ul>
+        <!-- polaroid of you with your thesis -->
+        <figure class="thesis-photo">
+          <img src="images/thesis.jpg" alt="Juanita holding her printed doctoral thesis">
+          <figcaption>Thesis in hand!</figcaption>
+        </figure>
+        <details class="more-pubs">
+          <summary>See all publications</summary>
+          <ul class="pub-list">
+            <li><a href="https://doi.org/10.1002/adfm.202303622" target="_blank" rel="noopener">Spider silk hydrogels for drug release and 3D cell culture</a> <i>Adv. Funct. Mater.</i>, 2023<span class="pub-note">Spider silk protein gels that set at 37 °C, can be made softer or stiffer, release proteins slowly and keep encapsulated cells alive.</span></li>
+            <li><a href="https://doi.org/10.1038/s41467-022-32093-7" target="_blank" rel="noopener">Spidroin hydrogels for protein immobilisation</a> <i>Nature Communications</i>, 2022<span class="pub-note">Small spider silk proteins, and even their N-terminal domain alone, form clear gels at body temperature. Proteins fused to that domain stay trapped in the gel and keep working.</span></li>
+            <li><a href="https://doi.org/10.1002/adfm.202200986" target="_blank" rel="noopener">Engineered spider silk proteins for tough fibres</a> <i>Adv. Funct. Mater.</i>, 2022<span class="pub-note">Engineered mini spider silk proteins that spin into fibres as tough as real dragline silk, at yields high enough for industrial production.</span></li>
+            <li><a href="https://doi.org/10.1096/fj.202100916R" target="_blank" rel="noopener">Artificial spider silk guides neurite extension</a> <i>FASEB Journal</i>, 2021<span class="pub-note">Artificial spider silk supports nerve cell growth and guides it along the fibres, a step towards implants for nerve repair.</span></li>
+            <li><a href="https://doi.org/10.1038/s43246-021-00147-w" target="_blank" rel="noopener">Tyrosine residues and supercontraction in spider silk</a> <i>Communications Materials</i>, 2021<span class="pub-note">Artificial spider silk fibres shrink and twist in humidity like natural silk, and swapping out tyrosine residues reduces the shrinking.</span></li>
+            <li><a href="https://doi.org/10.1016/j.btre.2021.e00624" target="_blank" rel="noopener">Enzymatic bleaching of oat hulls</a> <i>Biotechnology Reports</i>, 2021<span class="pub-note">A mild alkaline hydrogen peroxide treatment whitens oat hulls for use as food fibre without changing their composition. Enzymes and sonication did not cut chemical use enough to be worth it industrially.</span></li>
+            <li><a href="https://doi.org/10.3390/molecules25143248" target="_blank" rel="noopener">Tuning artificial spider silk fibres</a> <i>Molecules</i>, 2020 <span class="pub-tag">Co-first author</span><span class="pub-note">Leaving freshly spun artificial silk fibres in the collection bath for at least five hours makes them water-resistant and stretchier.</span></li>
+          </ul>
+        </details>
+        <p class="profile-links"><a class="btn-line" href="https://www.researchgate.net/profile/Juanita-Francis-2" target="_blank" rel="noopener">ResearchGate &rarr;</a></p>
+      </div>
+
+      <!-- Film strip: seven photos, listed twice so the loop is seamless -->
+      <div class="film">
+        <div class="film-track">
+          <div class="frame"><img src="images/film-1.jpg" alt="Juanita loading samples at a neutron scattering instrument" onerror="this.remove()"><span class="place">ANSTO, Australia</span><span class="num">12</span></div>
+          <div class="frame"><img src="images/film-4.jpg" alt="Juanita smiling on a hike in the mountains" onerror="this.remove()"><span class="place">Tasmania, Australia</span><span class="num">13</span></div>
+          <div class="frame"><img src="images/film-6.jpg" alt="Juanita at the Taj Mahal" onerror="this.remove()"><span class="place">Agra, India</span><span class="num">14</span></div>
+          <div class="frame"><img src="images/film-2.jpg" alt="Juanita giving a talk at the SAS2024 conference in Taipei" onerror="this.remove()"><span class="place">Taipei, Taiwan</span><span class="num">15</span></div>
+          <div class="frame"><img src="images/film-7.jpg" alt="Juanita on a quad bike by the sea" onerror="this.remove()"><span class="place">Inhambane, Mozambique</span><span class="num">16</span></div>
+          <div class="frame"><img src="images/film-5.jpg" alt="Juanita doing a handstand on a beach" onerror="this.remove()"><span class="place">Tasmania, Australia</span><span class="num">17</span></div>
+          <div class="frame"><img src="images/film-3.jpg" alt="Juanita on a hike in the Grampians" onerror="this.remove()"><span class="place">Grampians, Australia</span><span class="num">18</span></div>
+          <div class="frame" aria-hidden="true"><img src="images/film-1.jpg" alt="" onerror="this.remove()"><span class="place">ANSTO, Australia</span><span class="num">19</span></div>
+          <div class="frame" aria-hidden="true"><img src="images/film-4.jpg" alt="" onerror="this.remove()"><span class="place">Tasmania, Australia</span><span class="num">20</span></div>
+          <div class="frame" aria-hidden="true"><img src="images/film-6.jpg" alt="" onerror="this.remove()"><span class="place">Agra, India</span><span class="num">21</span></div>
+          <div class="frame" aria-hidden="true"><img src="images/film-2.jpg" alt="" onerror="this.remove()"><span class="place">Taipei, Taiwan</span><span class="num">22</span></div>
+          <div class="frame" aria-hidden="true"><img src="images/film-7.jpg" alt="" onerror="this.remove()"><span class="place">Inhambane, Mozambique</span><span class="num">23</span></div>
+          <div class="frame" aria-hidden="true"><img src="images/film-5.jpg" alt="" onerror="this.remove()"><span class="place">Tasmania, Australia</span><span class="num">24</span></div>
+          <div class="frame" aria-hidden="true"><img src="images/film-3.jpg" alt="" onerror="this.remove()"><span class="place">Grampians, Australia</span><span class="num">25</span></div>
+        </div>
+      </div>
+
+      <!-- Yellow sticky note -->
+      <div class="piece sticky contact" id="contact">
+        <h2>Get in touch</h2>
+        <span class="ink-line"></span>
+        <p class="typed">Hiring for protein, enzyme or bioprocess work? I'd love to hear from you.</p>
+        <p class="typed email">juanita.mnf@gmail.com</p>
+        <div class="buttons">
+          <a class="btn-dark" href="mailto:juanita.mnf@gmail.com?subject=Hello%20from%20your%20website">Email me</a>
+          <button class="btn-line copy-email" type="button" data-email="juanita.mnf@gmail.com">Copy email</button>
+        </div>
+      </div>
+      <a class="to-top" href="#top">Back to top &uarr;</a>
+    </section>
+
+  </main>
+
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <a class="logo footer-logo" href="#top"><img src="images/name.png" alt="Juanita Francis" onerror="this.replaceWith('Juanita Francis')"><span class="logo-phd">, PhD</span></a> 
+    <div class="foot-col">
+      <p class="foot-head">Find me</p>
+      <a href="https://www.linkedin.com/in/juanita-francis" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://orcid.org/0000-0003-2230-7460" target="_blank" rel="noopener">ORCID</a>
+      <a href="https://www.researchgate.net/profile/Juanita-Francis-2" target="_blank" rel="noopener">ResearchGate</a>
+    </div>
+    <div class="foot-col">
+      <p class="foot-head">Based in</p>
+      <p>Malmö, Sweden</p>
+      <p>Working in the Öresund region</p>
+    </div>
+    <p class="foot-note">&copy; 2026 Juanita Francis</p>
+  </footer>
+
+  <script src="bench.js"></script>
+</body>
+</html>
