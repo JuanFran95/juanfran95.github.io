@@ -776,10 +776,11 @@ h1, h2, h3 { font-family: var(--heading); font-weight: 700; }
 /* ", PhD" writes itself in from left to right when the page loads */
 .site-header .logo-phd { clip-path: inset(-10% 100% -10% 0); animation: write-in 7s ease-in-out 0.6s infinite; }
 @keyframes write-in {
-  0%       { clip-path: inset(-10% 100% -10% 0); opacity: 1; }
-  20%      { clip-path: inset(-10% -5% -10% 0); opacity: 1; }   /* written in */
-  85%      { clip-path: inset(-10% -5% -10% 0); opacity: 1; }   /* stays a while */
-  95%, 100% { clip-path: inset(-10% -5% -10% 0); opacity: 0; }  /* fades, then writes again */
+  0%        { clip-path: inset(-10% 100% -10% 0); opacity: 0; }   /* hidden while it resets */
+  2%        { clip-path: inset(-10% 100% -10% 0); opacity: 1; }
+  22%       { clip-path: inset(-10% -5% -10% 0); opacity: 1; }    /* written in */
+  85%       { clip-path: inset(-10% -5% -10% 0); opacity: 1; }    /* stays a while */
+  95%, 100% { clip-path: inset(-10% -5% -10% 0); opacity: 0; }    /* fades out */
 }
 @media (prefers-reduced-motion: reduce) { .site-header .logo-phd { animation: none; clip-path: none; } }
 
