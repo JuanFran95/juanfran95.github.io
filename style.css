@@ -936,3 +936,10 @@ h1, h2, h3 { font-family: var(--heading); font-weight: 700; }
 @media (prefers-reduced-motion: reduce) {
   .site-header .logo-phd { animation: none; width: auto; }
 }
+
+/* LinkedIn link in the header: bigger on laptops, and shown on phones too */
+.header-link { font-size: 16px; }
+@media (max-width: 600px) {
+  .header-links { display: flex; justify-content: center; position: static; order: 3; }
+  .header-link { font-size: 15px; }
+}
