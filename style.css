@@ -911,5 +911,8 @@ h1, h2, h3 { font-family: var(--heading); font-weight: 700; }
 
 /* Spider drawn like the one on the thesis cover: fuzzy round body, big eyes */
 .spider .ink-fill { fill: var(--ink); }
+
+/* room at the top of the Currently note for the pin */
+.bulletin, .portrait-row .bulletin, .bulletin-wall { padding-top: 30px; }
 .has-spider .spider-phd { top: -30px; width: 44px; height: 66px; }
 @media (max-width: 600px) { .has-spider .spider-phd { top: -14px; width: 40px; height: 60px; } }
