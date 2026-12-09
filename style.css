@@ -10,7 +10,7 @@
   --dots:     #d8d3c3;   /* colour of the dots */
   --green:    #8cc063;   /* the green from your name lettering */
   --ink:      #2b2622;   /* text and pen lines */
-  --ink-soft: #5d544c;   /* lighter text */
+  --ink-soft: #463e37;   /* lighter text */
   --kraft:    #e8decb;   /* warm oatmeal recycled paper base */
   --pink:     #eab9a9;   /* dusty pink paper */
   --sticky:   #f1db8c;   /* sticky note yellow */
@@ -845,7 +845,7 @@ h1, h2, h3 { font-family: var(--heading); font-weight: 700; }
 
 /* "Currently" bulletin pinned on the wall above the bench */
 .bulletin { width: fit-content; max-width: 360px; margin: 22px 0 0 auto; padding: 20px 22px 12px; background-color: var(--white); background-image: var(--grain); transform: rotate(-1.2deg); }
-.bulletin .pin { position: absolute; top: -7px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f08a7e, #c0392b 55%, #8e2219); box-shadow: 1px 3px 4px rgba(60, 40, 20, 0.35); }
+.bulletin .pin { position: absolute; top: 4px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f08a7e, #c0392b 55%, #8e2219); box-shadow: 1px 3px 4px rgba(60, 40, 20, 0.35); }
 .bulletin .hand-title { font-size: 24px; margin: 0 0 6px; text-decoration: none; }
 .bulletin .checklist { font-size: 14.5px; line-height: 24px; }
 .bulletin .checklist li { margin-bottom: 4px; }
