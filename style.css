@@ -917,3 +917,22 @@ h1, h2, h3 { font-family: var(--heading); font-weight: 700; }
 .bulletin, .portrait-row .bulletin, .bulletin-wall { padding-top: 30px; }
 .has-spider .spider-phd { top: -30px; width: 44px; height: 66px; }
 @media (max-width: 600px) { .has-spider .spider-phd { top: -14px; width: 40px; height: 60px; } }
+
+/* ", PhD" writes itself in (simpler version, no flicker) */
+.site-header .logo-phd {
+  clip-path: none;
+  overflow: hidden;
+  white-space: nowrap;
+  width: 0;
+  animation: write-in-2 7s ease-in-out 0.6s infinite;
+}
+@keyframes write-in-2 {
+  0%   { width: 0;     opacity: 1; }
+  20%  { width: 3.2em; opacity: 1; }   /* written in */
+  85%  { width: 3.2em; opacity: 1; }   /* stays a while */
+  95%  { width: 3.2em; opacity: 0; }   /* fades out */
+  100% { width: 0;     opacity: 0; }   /* resets while invisible */
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header .logo-phd { animation: none; width: auto; }
+}
